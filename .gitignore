@@ -1,0 +1,17 @@
+# Generated builds and locally installed dependencies
+/build*/
+/local/
+/drogon/
+
+# Machine-specific editor configuration
+/.vscode/
+CMakeUserPresets.json
+
+# Runtime data, private configuration, and model files
+/uploads/
+/models/
+/data/
+.env
+.env.*
+!.env.example
+*.gguf
