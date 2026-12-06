@@ -1,6 +1,7 @@
 #include <drogon/HttpAppFramework.h>
-
+#include <json/json.h>
 #include <iostream>
+#include <functional>
 
 /* NOTES
 
@@ -17,8 +18,19 @@ int main(){
                                             response->setBody("hello world");
                                             callback(response);
                                         },{drogon::Get});
-    std::cout << "this is inside the drogon main function" << std::endl;
-    drogon::app().addListener("127.0.0.1",8080);
+
+
+    drogon::app().registerHandler("/health",
+                                            [](const drogon::HttpRequestPtr& request,
+                                            std::function<void (const drogon::HttpResponsePtr&)>&& callback){
+                                                Json::Value body;
+                                                body["status"] = "ok";
+                                                body["service"] = "ClinAssist";
+                                                auto response = drogon::HttpResponse::newHttpJsonResponse(body);
+                                                callback(response);
+                                            },{drogon::Get});
+    
+    drogon::app().addListener("127.0.0.1", 8080);
     drogon::app().run();
     return 0;
 }
